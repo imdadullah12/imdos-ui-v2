@@ -1,0 +1,9 @@
+{
+  "slogan": "Pre-Designed Admin Panel",
+  "page_label": "Admin Panel Dashboard",
+  "logo_path": "/imdos/secure.png",
+  "links": {
+    "privacy_policy": "https://imdos.in/privacy-policy",
+    "terms_conditions": "https://imdos.in/terms-conditions"
+  }
+}
