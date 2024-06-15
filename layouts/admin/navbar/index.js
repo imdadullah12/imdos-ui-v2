@@ -15,7 +15,7 @@ import {
   Switch,
 } from '@nextui-org/react';
 import { useImdosUI } from '@/providers/ImdosProvider';
-import { Menu, Moon, SunDim } from 'lucide-react';
+import { Menu, Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
 const Navbar = () => {
@@ -78,7 +78,7 @@ const Navbar = () => {
                   defaultSelected={theme == 'dark'}
                   size='sm'
                   color='success'
-                  startContent={<SunDim color='#fff' />}
+                  startContent={<Sun color='#fff' />}
                   endContent={<Moon />}
                   onValueChange={() =>
                     setTheme(theme == 'dark' ? 'light' : 'dark')

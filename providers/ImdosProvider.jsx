@@ -11,6 +11,8 @@ const AppContext = createContext();
 export const useImdosUI = () => useContext(AppContext);
 
 export const ImdosProvider = ({ children }) => {
+  const [confirmDialog, setConfirmDialog] = useState(false);
+  const [formData, setFormData] = useState(false);
   const [loading, setLoading] = useState(false);
   const [sidebar, setSidebar] = useState(false);
   const [logout, setLogout] = useState(false);
@@ -25,6 +27,10 @@ export const ImdosProvider = ({ children }) => {
     setLogout,
     user,
     setUser,
+    formData,
+    setFormData,
+    confirmDialog,
+    setConfirmDialog,
   };
 
   useEffect(() => {

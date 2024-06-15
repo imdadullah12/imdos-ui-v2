@@ -1,31 +1,30 @@
 import { z } from 'zod';
-import imdos from '@/lib/imdos';
 
 export const pageConfig = {
-  pageTitle: 'Filter Form with DataTable',
+  pageTitle: 'Form with DataTable',
   adjectiveTitle: 'Users',
   singularTitle: 'User',
   crudOperation: true,
 };
 
 export const crudConfig = {
-  crudVariant: 'modal',
   tableName: 'users',
-  initialRequest: {
-    customEndpoint: '',
-    query: 'SELECT * FROM users',
-    params: [],
+  serverValidation: {
+    email: 'required|unique',
   },
+  fileUpload: true,
+  fileDestination: 'users',
+  fileMemeType: ['jpg', 'jpeg', 'png'],
 };
 
-export const crudSchema = imdos.createSchema({
+export const crudSchema = {
   email: {
-    title: 'Name',
+    title: 'Email',
     type: 'text',
-    default: 'Imdadullah',
+    default: '',
     validation: z
       .string()
-      .refine((val) => val?.length != 0, 'Name is required'),
+      .refine((val) => val?.length != 0, 'Email is required'),
   },
   phone: {
     title: 'Phone',
@@ -35,39 +34,26 @@ export const crudSchema = imdos.createSchema({
       .string()
       .refine((val) => val?.length == 10, 'Phone number must be 10 digit'),
   },
-});
-
-export const tableConfig = [
-  {
-    id: 'serial',
-    header: '#',
-    enableHiding: false,
-    accessorFn: (row) => JSON.stringify(row),
-    cell: ({ row }) => row.index + 1,
+  name: {
+    title: 'Name',
+    type: 'text',
+    default: '',
+    validation: z
+      .string()
+      .refine((val) => val?.length != 0, 'Name is required'),
   },
-  {
-    accessorKey: 'name',
-    header: 'Name',
-    cell: ({ row }) => <p>{row.original.name}</p>,
+  password: {
+    title: 'Password',
+    type: 'text',
+    default: '',
+    validation: z
+      .string()
+      .refine((val) => val?.length != 0, 'Password is required'),
   },
-  {
-    accessorKey: 'email',
-    header: 'Email',
-    cell: ({ row }) => <p>{row.original.email}</p>,
+  image: {
+    title: 'File',
+    type: 'file',
+    default: '',
+    validation: z.any().refine((val) => val, 'Image is required'),
   },
-  {
-    accessorKey: 'phone',
-    header: 'Phone',
-    cell: ({ row }) => <p>{row.original.phone}</p>,
-  },
-  {
-    accessorKey: 'age',
-    header: 'Age',
-    cell: ({ row }) => <p>{row.original.age}</p>,
-  },
-  {
-    accessorKey: 'status',
-    header: 'Status',
-    cell: ({ row }) => <p className='capitalize'>{row.original.status}</p>,
-  },
-];
+};

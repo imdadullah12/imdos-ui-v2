@@ -163,7 +163,7 @@ export default function DataTable({
               </Dropdown>
             </div>
           </div>
-          <div className='rounded-xl border-medium border-default-100'>
+          <div className='rounded-xl'>
             <Table className='whitespace-nowrap'>
               <TableHeader>
                 {table.getHeaderGroups().map((headerGroup) => (

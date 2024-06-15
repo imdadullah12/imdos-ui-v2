@@ -6,7 +6,7 @@ import { Dot } from 'lucide-react';
 const BreadcrumbHeader = ({ config, endContent }) => {
   return (
     <div>
-      <div className='flex justify-between items-center'>
+      <div className='flex flex-col md:flex-row justify-between md:items-center'>
         <div className='texts'>
           <h2 className='font-bold text-xl'>{config.pageTitle}</h2>
           <Link
@@ -20,7 +20,7 @@ const BreadcrumbHeader = ({ config, endContent }) => {
             {config.pageTitle}
           </span>
         </div>
-        {endContent}
+        <div className='mt-1 md:mt-0'>{endContent}</div>
       </div>
       <Divider className='my-3' />
     </div>
