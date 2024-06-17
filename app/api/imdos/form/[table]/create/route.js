@@ -20,7 +20,7 @@ export async function POST(request, { params }) {
       'table',
       'refId',
     ];
-    console.log(payloads);
+
     if (payloads.get('fileUpload') && !fileUploaded) {
       const uploadRequest = await fetch(
         process.env.API_ENDPOINT + 'file-upload.php',

@@ -164,6 +164,7 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
           {...commonProps}
           key={item?.uid}
           defaultItems={item.options}
+          defaultSelectedKey={item?.default}
           onSelectionChange={(value) => {
             item?.onChange && item?.onChange(value);
             setValue(item.uid, value, { shouldValidate: true });
@@ -182,6 +183,7 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
         <FileUpload
           {...commonProps}
           key={item?.uid}
+          setValue={setValue}
           onChange={(e) => {
             item?.onChange && item?.onChange(e.target.files[0]);
             setValue(item.uid, e.target.files[0], { shouldValidate: true });

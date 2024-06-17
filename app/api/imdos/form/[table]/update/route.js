@@ -27,7 +27,6 @@ export async function POST(request, { params }) {
         {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json',
             'X-TOKEN': await generateServerSignature(),
             'X-AUTH-KEY': await generateServerAuthKey(),
           },

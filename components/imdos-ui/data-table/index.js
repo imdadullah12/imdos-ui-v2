@@ -88,7 +88,7 @@ export default function DataTable({
           <CardHeader className='flex flex-col md:flex-row justify-between items-start gap-2 md:items-center p-0 md:px-3 md:pt-3'>
             <div>
               <h1 className='text-xl font-bold'>{title}</h1>
-              <p className='text-sm'>{description}</p>
+              <p className='text-sm text-foreground-400'>{description}</p>
             </div>
             {endContent}
           </CardHeader>

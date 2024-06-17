@@ -1,17 +1,18 @@
 'use client';
 import React from 'react';
 import useSWR from 'swr';
-import Static from './static';
 import imdos from '@/lib/imdos';
 import toast from 'react-hot-toast';
 import DataTable from '@/components/imdos-ui/data-table';
 import PageLoading from '@/components/imdos-ui/page-loading';
 import FormModal from '@/components/imdos-ui/form-modal';
+import PageWrapper from '@/components/imdos-ui/page-wrapper';
 
-import { crudConfig, crudSchema, pageConfig } from './config';
+import { crudConfig, pageConfig } from './config';
 import { Button, useDisclosure } from '@nextui-org/react';
 import { useImdosUI } from '@/providers/ImdosProvider';
 import { Edit, Trash } from 'lucide-react';
+import { z } from 'zod';
 
 const Page = () => {
   const { data, mutate } = useSWR('/', fetchData);
@@ -49,7 +50,48 @@ const Page = () => {
 
   if (!data) return <PageLoading />;
 
-  const tableConfig = [
+  const tableForm = {
+    email: {
+      title: 'Email',
+      type: 'text',
+      default: '',
+      validation: z
+        .string()
+        .refine((val) => val?.length != 0, 'Email is required'),
+    },
+    phone: {
+      title: 'Phone',
+      type: 'number',
+      default: '',
+      validation: z
+        .string()
+        .refine((val) => val?.length == 10, 'Phone number must be 10 digit'),
+    },
+    name: {
+      title: 'Name',
+      type: 'text',
+      default: '',
+      validation: z
+        .string()
+        .refine((val) => val?.length != 0, 'Name is required'),
+    },
+    password: {
+      title: 'Password',
+      type: 'text',
+      default: '',
+      validation: z
+        .string()
+        .refine((val) => val?.length != 0, 'Password is required'),
+    },
+    image: {
+      title: 'File',
+      type: 'file',
+      default: '',
+      validation: z.any().refine((val) => val, 'Image is required'),
+    },
+  };
+
+  const tableColumns = [
     {
       id: 'serial',
       header: '#',
@@ -119,11 +161,11 @@ const Page = () => {
   ];
 
   return (
-    <Static>
+    <PageWrapper config={pageConfig}>
       <DataTable
-        description={'Manage users content'}
+        description={'Showing the list of the available data'}
         title={pageConfig.adjectiveTitle}
-        columns={tableConfig}
+        columns={tableColumns}
         data={data}
         endContent={
           <Button onPress={onOpen} variant='flat'>
@@ -140,12 +182,12 @@ const Page = () => {
             setFormData();
           },
         }}
-        schema={imdos.createSchema(crudSchema, formData)}
+        schema={imdos.createSchema(tableForm, formData)}
         onSubmit={onSubmit}
         variant={'bordered'}
         config={pageConfig}
       />
-    </Static>
+    </PageWrapper>
   );
 };
 
