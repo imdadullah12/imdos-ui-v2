@@ -8,44 +8,45 @@ import {
   DatePicker,
   DateRangePicker,
   Input,
-  Radio,
-  RadioGroup,
   Select,
   SelectItem,
   Textarea,
 } from '@nextui-org/react';
 import FileUpload from '../file-upload';
+import RadioGroup from '../radio-group';
 
 const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
   const commonProps = {
-    ...register(item?.uid),
+    name: item?.uid,
     label: item?.title,
     isInvalid: Boolean(errors[item?.uid]),
     errorMessage: errors[item?.uid]?.message,
-    defaultValue: item?.default,
     variant: variant ?? 'flat',
   };
 
   switch (item?.type) {
+    // validation: z.string({required_error: 'This field is required'})
     case 'radio':
       return (
         <RadioGroup
           {...commonProps}
           key={item?.uid}
-          onValueChange={(value) => item?.onChange && item?.onChange(value)}
-        >
-          {item.options.map((data, index) => (
-            <Radio value={data.value} key={index}>
-              {data.label}
-            </Radio>
-          ))}
-        </RadioGroup>
+          setValue={setValue}
+          defaultValue={item?.default}
+          options={item?.options}
+          onChange={(value) => {
+            setValue(item?.uid, value, { shouldValidate: true });
+            item?.onChange && item?.onChange(value);
+          }}
+        />
       );
 
     case 'date':
+      // validation: z.any().refine((val) => val?.length != 0, 'This field is required')
       return (
         <DatePicker
           {...commonProps}
+          {...register(item?.uid)}
           key={item?.uid}
           showMonthAndYearPickers
           maxValue={today(getLocalTimeZone())}
@@ -60,6 +61,10 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
               : item?.default ?? null
           }
           onChange={(value) => {
+            if (!value)
+              return setValue(item.uid, '', {
+                shouldValidate: true,
+              });
             const formattedDate =
               value &&
               formatDate(
@@ -73,9 +78,11 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
       );
 
     case 'date-range':
+      // validation: z.any().refine((val) => val?.length != 0, 'This field is required')
       return (
         <DateRangePicker
           {...commonProps}
+          {...register(item?.uid)}
           key={item?.uid}
           showMonthAndYearPickers
           maxValue={today(getLocalTimeZone())}
@@ -84,7 +91,6 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
           }}
           defaultValue={() => {
             if (!item?.default) return;
-
             const [start, end] =
               item.default === 'today'
                 ? [new Date(), new Date()]
@@ -102,6 +108,11 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
             };
           }}
           onChange={(value) => {
+            if (!value)
+              return setValue(item.uid, '', {
+                shouldValidate: true,
+              });
+
             const startDate = formatDate(
               new Date(
                 value.start.year,
@@ -125,10 +136,13 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
       );
 
     case 'textarea':
+      // validation: z.any().refine((val) => val?.length != 0, 'This field is required')
       return (
         <Textarea
           {...commonProps}
+          {...register(item?.uid)}
           key={item?.uid}
+          defaultValue={item?.default}
           placeholder={`Enter your ${item.title.toLowerCase()}`}
           classNames={{
             base: layout?.span,
@@ -143,33 +157,41 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
       );
 
     case 'checkbox':
+      // validation: z.any().refine((val) => val, 'This field is required')
       return (
         <Checkbox
           {...commonProps}
+          {...register(item?.uid)}
           key={item?.uid}
           defaultSelected={item?.default}
           classNames={{ label: 'text-sm' }}
           onValueChange={(value) => {
             item?.onChange && item?.onChange(value);
-            setValue(item.uid, value, { shouldValidate: true });
+            setValue(item.uid, value ? 'yes' : false, { shouldValidate: true });
           }}
         >
           {item.title}
         </Checkbox>
       );
 
-    case 'select':
+    case 'auto-complete':
+      // validation: z.any().refine((val) => val?.length != 0, 'This field is required')
       return (
         <Autocomplete
           {...commonProps}
           key={item?.uid}
-          defaultItems={item.options}
           defaultSelectedKey={item?.default}
+          disabledKeys={['select']}
           onSelectionChange={(value) => {
             item?.onChange && item?.onChange(value);
             setValue(item.uid, value, { shouldValidate: true });
           }}
         >
+          <AutocompleteItem key={'select'} value={null} isReadOnly>
+            {item?.options?.length == 0
+              ? 'No Options Available'
+              : 'Select Option'}
+          </AutocompleteItem>
           {item?.options?.map((data) => (
             <AutocompleteItem key={data.value} value={data.value}>
               {data.label}
@@ -179,11 +201,13 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
       );
 
     case 'file':
+      // validation: z.any().refine((val) => val, 'This field is required')
       return (
         <FileUpload
           {...commonProps}
           key={item?.uid}
           setValue={setValue}
+          defaultValue={item?.default}
           onChange={(e) => {
             item?.onChange && item?.onChange(e.target.files[0]);
             setValue(item.uid, e.target.files[0], { shouldValidate: true });
@@ -191,18 +215,24 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
         />
       );
 
-    case 'select-multiple':
+    case 'select':
+      // validation: z.any().refine((val) => val?.length != 0, 'This field is required'),
       return (
         <Select
           {...commonProps}
+          {...register(item?.uid)}
           key={item?.uid}
-          selectionMode='multiple'
-          placeholder={`Select ${item.title.toLowerCase()}`}
-          selectedKeys={item?.default}
+          defaultSelectedKeys={[item?.default]}
+          disabledKeys={['select']}
           onSelectionChange={(value) => {
             item?.onChange && item?.onChange(value);
           }}
         >
+          <SelectItem key={'select'} value={null} isReadOnly>
+            {item?.options?.length == 0
+              ? 'No Options Available'
+              : 'Select Option'}
+          </SelectItem>
           {item?.options?.map((data) => (
             <SelectItem key={data.value} value={data.value}>
               {data.label}
@@ -211,12 +241,57 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
         </Select>
       );
 
+    case 'select-multiple':
+      // validation: z.any().refine((val) => val?.length != 0, 'This field is required'),
+      return (
+        <Select
+          {...commonProps}
+          {...register(item?.uid)}
+          key={item?.uid}
+          selectionMode='multiple'
+          placeholder={`Select ${item.title.toLowerCase()}`}
+          disabledKeys={['select']}
+          defaultSelectedKeys={item?.default && item?.default?.split(',')}
+          onSelectionChange={(value) => {
+            item?.onChange && item?.onChange(value);
+          }}
+        >
+          <SelectItem key={'select'} value={null} isReadOnly>
+            {item?.options?.length == 0
+              ? 'No Options Available'
+              : 'Select Option'}
+          </SelectItem>
+          {item?.options?.map((data) => (
+            <SelectItem key={data.value} value={data.value}>
+              {data.label}
+            </SelectItem>
+          ))}
+        </Select>
+      );
+
+    case 'hidden':
+      return (
+        <input
+          {...commonProps}
+          {...register(item?.uid)}
+          key={item?.uid}
+          defaultValue={item?.default}
+          type={item?.type}
+          onValueChange={(value) => {
+            item?.onChange && item?.onChange(value);
+          }}
+        />
+      );
+
     default:
+      // validation: z.string().refine((val) => val?.length != 0, 'This field is required')
       return (
         <Input
           {...commonProps}
+          {...register(item?.uid)}
           key={item?.uid}
           type={item?.type}
+          defaultValue={item?.default}
           onValueChange={(value) => {
             item?.onChange && item?.onChange(value);
           }}

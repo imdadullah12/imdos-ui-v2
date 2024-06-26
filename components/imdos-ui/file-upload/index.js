@@ -1,19 +1,28 @@
 'use client';
 import clsx from 'clsx';
 import Link from 'next/link';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Upload } from 'lucide-react';
 
 const FileUpload = (props) => {
-  const [file, setFile] = useState(null);
+  const [file, setFile] = React.useState(null);
 
-  useEffect(() => {
+  React.useEffect(() => {
     props.defaultValue &&
       props.setValue(props.name, props.defaultValue, { shouldValidate: true });
   }, []);
 
   return (
     <React.Fragment>
+      <label
+        htmlFor={props.name}
+        className={clsx(
+          'cursor-pointer w-full text-[12px]',
+          props?.isInvalid ? 'text-danger' : 'text-foreground-500'
+        )}
+      >
+        {props?.label}
+      </label>
       <div
         className={clsx(
           'flex flex-col items-center justify-center border-dashed border-2 rounded-lg',
@@ -21,12 +30,12 @@ const FileUpload = (props) => {
         )}
       >
         <label
-          htmlFor='file-upload'
+          htmlFor={props.name}
           className='cursor-pointer w-full text-center p-4'
         >
           <input
             type='file'
-            id='file-upload'
+            id={props.name}
             name={props.name}
             className='hidden'
             onChange={(event) => {
@@ -51,6 +60,7 @@ const FileUpload = (props) => {
       {props?.defaultValue && (
         <Link
           target='_blank'
+          className='ml-auto'
           href={process.env.NEXT_PUBLIC_FILE_PATH + props?.defaultValue}
         >
           <p className='text-tiny float-end ml-auto'>View the current file</p>

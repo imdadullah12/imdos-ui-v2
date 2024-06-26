@@ -25,7 +25,7 @@ const Navbar = () => {
   return (
     <Nav
       maxWidth='full'
-      className='fixed border-b h-[80px] border-foreground-100'
+      className='fixed border-b h-[80px] border-foreground-100 bg-transparent'
       classNames={{ wrapper: 'px-3' }}
     >
       <NavbarBrand>
