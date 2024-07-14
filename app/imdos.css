@@ -15,9 +15,11 @@
 }
 
 #nprogress .bar {
-  background: linear-gradient(90deg,
-      rgb(17, 151, 235) 28%,
-      rgba(0, 212, 255, 1) 100%) !important;
+  background: linear-gradient(
+    90deg,
+    rgb(17, 151, 235) 28%,
+    rgba(0, 212, 255, 1) 100%
+  ) !important;
   position: fixed;
   z-index: 1031;
   top: 80px !important;
@@ -38,10 +40,6 @@
   transform: rotate(3deg) translate(0px, -4px);
 }
 
-.striped:nth-child(even) {
-  @apply bg-foreground-50/50;
-}
-
 .striped:hover {
-  @apply bg-foreground-50;
+  @apply bg-foreground/5;
 }

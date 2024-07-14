@@ -43,6 +43,7 @@ const Form = ({ schema, variant, layout, onSubmit, modalConfig }) => {
               isDisabled={loading}
               isLoading={loading}
               variant={'flat'}
+              color='primary'
               type='submit'
             >
               Submit
@@ -54,6 +55,7 @@ const Form = ({ schema, variant, layout, onSubmit, modalConfig }) => {
           isDisabled={loading}
           isLoading={loading}
           variant={'flat'}
+          color='primary'
           className='w-auto ml-auto'
           type='submit'
         >

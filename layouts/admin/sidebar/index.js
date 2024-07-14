@@ -15,9 +15,12 @@ import {
 import { ChevronRight, icons } from 'lucide-react';
 import { useImdosUI } from '@/providers/ImdosProvider';
 import { ScrollShadow } from '@nextui-org/react';
+import { usePathname } from 'next/navigation';
 
 const Sidebar = () => {
   const { sidebar, setSidebar } = useImdosUI();
+  const pathname = usePathname();
+
   return (
     <>
       <div
@@ -28,6 +31,12 @@ const Sidebar = () => {
       >
         <ScrollShadow className='w-[300px] h-[calc(100vh-80px)] overflow-y-scroll no-scrollbar border-r border-foreground-100 px-3 pt-1 pb-[80px] lg:pb-3'>
           {config?.map((item, index) => {
+            const isPathInSubitems = (subitems) => {
+              return (
+                subitems && subitems.some((subitem) => subitem.url === pathname)
+              );
+            };
+
             return (
               <div className='parent' key={index}>
                 <p className='text-sm text-foreground-400 my-2'>{item.title}</p>
@@ -38,7 +47,14 @@ const Sidebar = () => {
                       <Dropdown backdrop='blur' key={index}>
                         <DropdownTrigger>
                           <Button
-                            variant='light'
+                            variant={
+                              isPathInSubitems(item.subitems) ? 'flat' : 'light'
+                            }
+                            color={
+                              isPathInSubitems(item.subitems)
+                                ? 'primary'
+                                : 'default'
+                            }
                             className='w-full justify-start rounded-md'
                             startContent={<Icon size={20} />}
                             endContent={
@@ -75,7 +91,8 @@ const Sidebar = () => {
                           as={Link}
                           href={item?.url}
                           onPress={() => setSidebar((prev) => !prev)}
-                          variant='light'
+                          variant={item?.url == pathname ? 'flat' : 'light'}
+                          color={item?.url == pathname ? 'primary' : 'default'}
                           className='w-full justify-start rounded-md'
                           startContent={<Icon size={20} />}
                         >

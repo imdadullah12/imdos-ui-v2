@@ -116,17 +116,9 @@ const Page = () => {
   ];
 
   const manageForm = {
-    // hidden: {
-    //   title: 'This is hidden',
-    //   type: 'hidden',
-    //   default: '19',
-    //   validation: z
-    //     .string()
-    //     .refine((val) => val?.length != 0, 'This is required'),
-    // },
-    hidden: {
-      title: 'hidden',
-      type: 'hidden',
+    name: {
+      title: 'name',
+      type: 'text',
       validation: z
         .string()
         .refine((val) => val?.length != 0, 'This is required'),

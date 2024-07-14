@@ -77,8 +77,8 @@ const Navbar = () => {
                 <Switch
                   defaultSelected={theme == 'dark'}
                   size='sm'
-                  color='success'
-                  startContent={<Sun color='#fff' />}
+                  color='primary'
+                  startContent={<Sun color='#000' />}
                   endContent={<Moon />}
                   onValueChange={() =>
                     setTheme(theme == 'dark' ? 'light' : 'dark')

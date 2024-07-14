@@ -26,5 +26,29 @@ module.exports = {
     },
   },
   darkMode: 'class',
-  plugins: [nextui()],
+  plugins: [
+    nextui({
+      themes: {
+        dark: {
+          colors: {
+            primary: {
+              DEFAULT: '#68cdf9',
+              foreground: '#000',
+            },
+            background: '#000a13',
+            focus: '#3ABEF9',
+          },
+        },
+        light: {
+          colors: {
+            primary: {
+              DEFAULT: '#038dee',
+              foreground: '#000',
+            },
+            focus: '#3ABEF9',
+          },
+        },
+      },
+    }),
+  ],
 };

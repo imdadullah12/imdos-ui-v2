@@ -14,7 +14,7 @@
         "subitems": [
           {
             "label": "Setup Project",
-            "url": "/admin/get-started/setup-project"
+            "url": "/admin/backend-ready/development"
           },
           {
             "label": "Setup Sidebar",

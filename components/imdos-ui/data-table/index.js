@@ -83,7 +83,7 @@ export default function DataTable({
 
   return (
     <div className='w-full'>
-      <Card className='bg-transparent shadow-none md:border border-default-100'>
+      <Card className='bg-background shadow-none md:border border-default-100'>
         {title && (
           <CardHeader className='flex flex-col md:flex-row justify-between items-start gap-2 md:items-center p-0 md:px-3 md:pt-3'>
             <div>
