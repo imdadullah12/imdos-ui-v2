@@ -15,7 +15,7 @@ const FormModal = ({ states, schema, variant, config, onSubmit }) => {
         {(onClose) => (
           <React.Fragment>
             <ModalHeader className='flex bg-foreground-100/50 flex-col gap-1 p-4'>
-              Mange {config.singularTitle}
+              Manage {config.singularTitle}
             </ModalHeader>
             <ModalBody className='p-4 overflow-y-auto no-scrollbar'>
               <Form

@@ -157,6 +157,13 @@ const Page = () => {
   };
 
   const tableForm = {
+    name: {
+      title: 'Name',
+      type: 'text',
+      validation: z
+        .string()
+        .refine((val) => val?.length != 0, 'Name is required'),
+    },
     email: {
       title: 'Email',
       type: 'text',
@@ -170,14 +177,6 @@ const Page = () => {
       validation: z
         .string()
         .refine((val) => val?.length == 10, 'Phone number must be 10 digit'),
-    },
-    name: {
-      title: 'Name',
-      type: 'text',
-      default: 'Imdad',
-      validation: z
-        .string()
-        .refine((val) => val?.length != 0, 'Name is required'),
     },
     password: {
       title: 'Password',
