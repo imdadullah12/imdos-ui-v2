@@ -12,7 +12,7 @@ import {
   Button,
 } from '@nextui-org/react';
 
-import { ChevronRight, icons } from 'lucide-react';
+import { ChevronRight, icons, Menu } from 'lucide-react';
 import { useImdosUI } from '@/providers/ImdosProvider';
 import { ScrollShadow } from '@nextui-org/react';
 import { usePathname } from 'next/navigation';
@@ -23,13 +23,26 @@ const Sidebar = () => {
 
   return (
     <>
+      <Button
+        isIconOnly
+        variant='flat'
+        className='lg:hidden fixed z-[99] left-3 top-5'
+        onPress={() => setSidebar((prev) => !prev)}
+      >
+        <Menu />
+      </Button>
       <div
         className={clsx(
-          'fixed backdrop-blur-md transition-all duration-200 z-[50] lg:left-0 top-[80px]',
+          'fixed backdrop-blur-md bg-white/50 dark:bg-black/50 transition-all duration-200 z-[50] lg:left-0 border-r border-foreground-100',
           sidebar ? 'left-0' : 'left-[-300px]'
         )}
       >
-        <ScrollShadow className='w-[300px] h-[calc(100vh-80px)] overflow-y-scroll no-scrollbar border-r border-foreground-100 px-3 pt-1 pb-[80px] lg:pb-3'>
+        <div className='h-[80px] border-b border-foreground-100 flex flex-col justify-center items-center'>
+          <h1 className='ml-3 text-xl font-bold truncate'>
+            {process.env.NEXT_PUBLIC_APP_NAME}
+          </h1>
+        </div>
+        <ScrollShadow className='w-[300px] h-[calc(100vh-80px)] overflow-y-scroll no-scrollbar px-3 pt-1 pb-[10px] lg:pb-3'>
           {config?.map((item, index) => {
             const isPathInSubitems = (subitems) => {
               return (
@@ -93,7 +106,7 @@ const Sidebar = () => {
                           onPress={() => setSidebar((prev) => !prev)}
                           variant={item?.url == pathname ? 'flat' : 'light'}
                           color={item?.url == pathname ? 'primary' : 'default'}
-                          className='w-full justify-start rounded-md'
+                          className={'w-full justify-start rounded-md'}
                           startContent={<Icon size={20} />}
                         >
                           {item?.label}

@@ -15,7 +15,15 @@ import {
 import FileUpload from '../file-upload';
 import RadioGroup from '../radio-group';
 
-const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
+const FormElement = ({
+  item,
+  register,
+  errors,
+  setValue,
+  layout,
+  variant,
+  getValues,
+}) => {
   const commonProps = {
     name: item?.uid,
     label: item?.title,
@@ -36,7 +44,7 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
           options={item?.options}
           onChange={(value) => {
             setValue(item?.uid, value, { shouldValidate: true });
-            item?.onChange && item?.onChange(value);
+            item?.onChange && item?.onChange(value, setValue);
           }}
         />
       );
@@ -71,7 +79,7 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
                 new Date(value?.year, value?.month - 1, value?.day),
                 'yyyy-MM-dd'
               );
-            item?.onChange && item?.onChange(formattedDate);
+            item?.onChange && item?.onChange(formattedDate, setValue);
             setValue(item.uid, formattedDate, { shouldValidate: true });
           }}
         />
@@ -127,7 +135,7 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
             );
 
             const formattedDate = `${startDate} | ${endDate}`;
-            item?.onChange && item?.onChange(formattedDate);
+            item?.onChange && item?.onChange(formattedDate, setValue);
             setValue(item.uid, formattedDate, {
               shouldValidate: true,
             });
@@ -143,6 +151,7 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
           {...register(item?.uid)}
           key={item?.uid}
           defaultValue={item?.default}
+          value={getValues(item?.uid)}
           placeholder={`Enter your ${item.title.toLowerCase()}`}
           classNames={{
             base: layout?.span,
@@ -151,7 +160,7 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
           onChange={(event) => {
             const { value } = event.target;
             setValue(item.uid, value, { shouldValidate: true });
-            item?.onChange && item?.onChange(value);
+            item?.onChange && item?.onChange(value, setValue);
           }}
         />
       );
@@ -166,7 +175,7 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
           defaultSelected={item?.default}
           classNames={{ label: 'text-sm' }}
           onValueChange={(value) => {
-            item?.onChange && item?.onChange(value);
+            item?.onChange && item?.onChange(value, setValue);
             setValue(item.uid, value ? 'yes' : false, { shouldValidate: true });
           }}
         >
@@ -181,9 +190,10 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
           {...commonProps}
           key={item?.uid}
           defaultSelectedKey={item?.default}
+          selectedKey={getValues(item?.uid)}
           disabledKeys={['select']}
           onSelectionChange={(value) => {
-            item?.onChange && item?.onChange(value);
+            item?.onChange && item?.onChange(value, setValue);
             setValue(item.uid, value, { shouldValidate: true });
           }}
         >
@@ -207,9 +217,9 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
           {...commonProps}
           key={item?.uid}
           setValue={setValue}
-          defaultValue={item?.default}
+          defaultValue={item?.default ?? getValues(item?.uid)}
           onChange={(e) => {
-            item?.onChange && item?.onChange(e.target.files[0]);
+            item?.onChange && item?.onChange(e.target.files[0], setValue);
             setValue(item.uid, e.target.files[0], { shouldValidate: true });
           }}
         />
@@ -222,10 +232,11 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
           {...commonProps}
           {...register(item?.uid)}
           key={item?.uid}
+          selectedKeys={[getValues(item?.uid)]}
           defaultSelectedKeys={[item?.default]}
           disabledKeys={['select']}
           onSelectionChange={(value) => {
-            item?.onChange && item?.onChange(value);
+            item?.onChange && item?.onChange(value?.currentKey, setValue);
           }}
         >
           <SelectItem key={'select'} value={null} isReadOnly>
@@ -253,7 +264,7 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
           disabledKeys={['select']}
           defaultSelectedKeys={item?.default && item?.default?.split(',')}
           onSelectionChange={(value) => {
-            item?.onChange && item?.onChange(value);
+            item?.onChange && item?.onChange(value.currentKey, setValue);
           }}
         >
           <SelectItem key={'select'} value={null} isReadOnly>
@@ -276,9 +287,10 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
           {...register(item?.uid)}
           key={item?.uid}
           defaultValue={item?.default}
+          value={getValues(item?.uid)}
           type={item?.type}
           onValueChange={(value) => {
-            item?.onChange && item?.onChange(value);
+            item?.onChange && item?.onChange(value, setValue);
           }}
         />
       );
@@ -292,15 +304,24 @@ const FormElement = ({ item, register, errors, setValue, layout, variant }) => {
           key={item?.uid}
           type={item?.type}
           defaultValue={item?.default}
+          value={getValues(item?.uid)}
           onValueChange={(value) => {
-            item?.onChange && item?.onChange(value);
+            item?.onChange && item?.onChange(value, setValue);
           }}
         />
       );
   }
 };
 
-const Fields = ({ params, register, errors, setValue, layout, variant }) =>
+const Fields = ({
+  params,
+  register,
+  errors,
+  setValue,
+  layout,
+  variant,
+  getValues,
+}) =>
   params?.map((item) => (
     <FormElement
       key={item?.uid}
@@ -310,6 +331,7 @@ const Fields = ({ params, register, errors, setValue, layout, variant }) =>
       setValue={setValue}
       layout={layout}
       variant={variant}
+      getValues={getValues}
     />
   ));
 

@@ -14,15 +14,16 @@ const FormFilter = ({ schema, variant, onSubmit, config }) => {
     register,
     handleSubmit,
     setValue,
+    getValues,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(schema.validation),
   });
 
   return (
-    <div className='border-0 md:border mb-3 rounded-xl md:p-2 border-foreground-100'>
+    <div className='border-0 md:border bg-white/50 dark:bg-black/50 mb-3 rounded-xl md:p-2 border-foreground-100'>
       <form onSubmit={handleSubmit(onSubmit)} className='md:px-1'>
-        <div className='mb-2'>
+        <div className='mb-2 mt-1'>
           <h1 className='text-xl font-bold'>
             Filter {config.adjectiveTitle ?? 'Data'}
           </h1>
@@ -36,6 +37,7 @@ const FormFilter = ({ schema, variant, onSubmit, config }) => {
             errors={errors}
             setValue={setValue}
             variant={variant}
+            getValues={getValues}
           />
         </div>
         <div className='w-full mt-2 flex justify-between'>
@@ -45,8 +47,9 @@ const FormFilter = ({ schema, variant, onSubmit, config }) => {
             variant={'flat'}
             className='ml-auto'
             type='submit'
+            color='primary'
           >
-            <Filter size={20} className='shrink-0' />
+            {!loading && <Filter size={20} className='shrink-0' />}
             Filter
           </Button>
         </div>

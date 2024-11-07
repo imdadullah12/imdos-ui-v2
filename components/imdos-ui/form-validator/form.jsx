@@ -12,6 +12,7 @@ const Form = ({ schema, variant, layout, onSubmit, modalConfig }) => {
     register,
     handleSubmit,
     setValue,
+    getValues,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(schema.validation),
@@ -26,6 +27,7 @@ const Form = ({ schema, variant, layout, onSubmit, modalConfig }) => {
         setValue={setValue}
         layout={layout}
         variant={variant}
+        getValues={getValues}
       />
       {modalConfig ? (
         <React.Fragment>

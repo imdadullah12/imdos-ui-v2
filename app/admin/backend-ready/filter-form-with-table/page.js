@@ -50,7 +50,9 @@ const Page = () => {
   }
 
   async function onFilterSubmit(values) {
+    setLoading(true);
     console.log(values);
+    setLoading(false);
   }
 
   const tableColumns = [
@@ -126,22 +128,25 @@ const Page = () => {
     age: {
       title: 'Age',
       type: 'select',
-      default: '< 20',
       options: [
         {
           label: 'Below 20',
-          value: '< 20',
+          value: 'imdad',
         },
         {
           label: 'Above 20',
-          value: '> 20',
+          value: 'kashem',
         },
       ],
       optional: false,
+      onChange: (value, setValue) => {
+        console.log(value);
+        setValue('name', value, { shouldValidate: true });
+      },
     },
     name: {
       title: 'Name',
-      type: 'select',
+      type: 'auto-complete',
       options: [
         {
           label: 'Imdad',
@@ -198,7 +203,7 @@ const Page = () => {
     <PageWrapper config={pageConfig} hideBreadcrumb={true}>
       <FormFilter
         schema={imdos.createFilterSchema(filterForm)}
-        variant={'flat'}
+        variant={'bordered'}
         onSubmit={onFilterSubmit}
         config={pageConfig}
       />
@@ -208,7 +213,7 @@ const Page = () => {
         columns={tableColumns}
         data={data}
         endContent={
-          <Button onPress={onOpen} variant='flat'>
+          <Button onPress={onOpen} color='primary' variant='flat'>
             Add New User
           </Button>
         }

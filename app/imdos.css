@@ -15,11 +15,7 @@
 }
 
 #nprogress .bar {
-  background: linear-gradient(
-    90deg,
-    rgb(17, 151, 235) 28%,
-    rgba(0, 212, 255, 1) 100%
-  ) !important;
+  background: theme('colors.primary') !important;
   position: fixed;
   z-index: 1031;
   top: 80px !important;

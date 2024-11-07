@@ -32,19 +32,18 @@ module.exports = {
         dark: {
           colors: {
             primary: {
-              DEFAULT: '#68cdf9',
-              foreground: '#000',
+              DEFAULT: '#f7685b',
             },
-            background: '#000a13',
+            background: '#160e00',
             focus: '#3ABEF9',
           },
         },
         light: {
           colors: {
             primary: {
-              DEFAULT: '#038dee',
-              foreground: '#000',
+              DEFAULT: '#f7685b',
             },
+            background: '#FEEFEE',
             focus: '#3ABEF9',
           },
         },
