@@ -38,7 +38,7 @@ const Sidebar = () => {
         )}
       >
         <div className='h-[80px] border-b border-foreground-100 flex flex-col justify-center items-center'>
-          <h1 className='ml-3 text-xl font-bold truncate'>
+          <h1 className='ml-3 text-xl font-bold truncate text-primary'>
             {process.env.NEXT_PUBLIC_APP_NAME}
           </h1>
         </div>

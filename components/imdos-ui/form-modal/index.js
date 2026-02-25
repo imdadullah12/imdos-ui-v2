@@ -7,7 +7,7 @@ const FormModal = ({ states, schema, variant, config, onSubmit }) => {
   return (
     <Modal
       backdrop='blur'
-      className='max-h-[80vh] bg-white/80 dark:bg-black/40'
+      className='max-h-[80vh]'
       isOpen={states.isOpen}
       onOpenChange={states.onOpenChange}
     >
@@ -17,7 +17,7 @@ const FormModal = ({ states, schema, variant, config, onSubmit }) => {
             <ModalHeader className='flex flex-col gap-1 p-4'>
               Manage {config.singularTitle}
             </ModalHeader>
-            <ModalBody className='p-4 overflow-y-auto no-scrollbar'>
+            <ModalBody className='p-4 overflow-y-auto no-scrollbar bg-zinc-100 dark:bg-black/50'>
               <Form
                 schema={schema}
                 variant={variant}

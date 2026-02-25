@@ -26,9 +26,7 @@ export async function middleware(request) {
   }
 
   if (path == '/' && access_key) {
-    return NextResponse.redirect(
-      new URL('/admin/dashboard', request.nextUrl)
-    );
+    return NextResponse.redirect(new URL('/admin/dashboard', request.nextUrl));
   }
 }
 

@@ -32,6 +32,7 @@ const Navbar = () => {
             <Avatar
               isBordered
               as='button'
+              color='primary'
               className='transition-transform'
               name={user?.name}
               size='sm'

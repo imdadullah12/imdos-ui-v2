@@ -7,7 +7,7 @@ const DashboardWidget = ({ icon, description, count, color, rounded }) => {
   return (
     <div
       className={clsx(
-        'rounded-lg border p-3 py-7 relative overflow-hidden',
+        'rounded-lg border p-3 py-7 bg-white/50 dark:bg-black/50 relative overflow-hidden',
         `border-${color}`
       )}
     >
